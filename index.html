@@ -16,8 +16,37 @@ body {
   </head>
   <body>
     <h1>Welcome to study buddy!</h1>
-    <p>My first website</p>
-  </body>
+    <p>My first website </p>
+    <script>
+let alarmInterval;
+
+function setAlarm() {
+  let time = document.getElementById("alarmTime").value;
+
+  if (!time) {
+    alert("Please select a time!");
+    return;
+  }
+
+  clearInterval(alarmInterval);
+
+  document.getElementById("message").innerHTML =
+    "Alarm set for " + time;
+
+  alarmInterval = setInterval(function() {
+    let now = new Date();
+    let currentTime =
+      String(now.getHours()).padStart(2, "0") + ":" +
+      String(now.getMinutes()).padStart(2, "0");
+
+    if (currentTime === time) {
+      clearInterval(alarmInterval);
+      alert("Time to Study!");
+    }
+  }, 1000);
+}
+    </script>
+     </body>
   </html>
 <h2>My Study Space</h2>
 <p>Learn Every Day</p>
@@ -32,5 +61,8 @@ body {
 <p>Morning - Mathematics</p>
 <p>Afternoon - Science</p>
 <p>Evening - English</p>
-
+<h2>Study Alarm</h2>
+<input type="time" id="alarmTime">
+<button onclick="setAlarm()">Set Alarm</button>
+<p id="message"></p>
 
