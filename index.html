@@ -18,17 +18,24 @@ body {
     <p>My first website </p>
     <script>
 let alarmInterval;
+      function playAlarm() {
+  let audio = new AudioContext();
+  let oscillator = audio.createOscillator();
+  let gain = audio.createGain();
 
-function setAlarm()
-<button onclick="playAlarm()">Test Sound</button>
-{
-  let time = document.getElementById("alarmTime").value;
+  oscillator.connect(gain);
+  gain.connect(audio.destination);
 
-  if (!time) {
-    alert("Please select a time!");
-    return;
-  }
+  oscillator.frequency.value = 800;
+  gain.gain.value = 0.3;
 
+  oscillator.start();
+
+  setTimeout(function() {
+    oscillator.stop();
+    audio.close();
+  }, 2000);
+      }
   clearInterval(alarmInterval);
 
   document.getElementById("message").innerHTML =
