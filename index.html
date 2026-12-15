@@ -11,7 +11,6 @@ body {
   font-family: Arial;
 }
 </style>
-
     </head>
   </head>
   <body>
@@ -20,7 +19,9 @@ body {
     <script>
 let alarmInterval;
 
-function setAlarm() {
+function setAlarm()
+<button onclick="playAlarm()">Test Sound</button>
+{
   let time = document.getElementById("alarmTime").value;
 
   if (!time) {
