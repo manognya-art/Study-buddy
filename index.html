@@ -41,10 +41,18 @@ function setAlarm() {
 
     if (currentTime === time) {
       clearInterval(alarmInterval);
-      alert("Time to Study!");
-    }
+      play alarm();
+      alert("Time to study");
+        }
   }, 1000);
 }
+   function playAlarm() {
+  let audio = new Audio(
+    "https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg"
+  );
+  audio.loop = true;
+  audio.play();
+   }   
     </script>
      </body>
   </html>
